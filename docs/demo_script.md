@@ -1,37 +1,37 @@
-# In-class demo script (about 3 minutes)
+# Demo script (about 4 minutes)
 
-Open https://nola-assessment-navigatorhg.streamlit.app before class and ask one question, so the app is awake. Free Streamlit apps sleep after a few days.
+Open https://nola-assessment-navigatorhg.streamlit.app about 10 minutes before you present, and click "Yes, get this app back up" if it's asleep.
 
-## 0. Intro (15 seconds)
-"This is the NOLA Assessment Navigator. It helps New Orleans owners understand their property taxes. It answers general questions from official sources, and it can look up your own property from the City's tax bills. The yellow box says it's a student prototype."
+## 1. Intro
+"The NOLA Assessment Navigator helps New Orleans owners understand their property tax. It uses the course's 2026 assessment roll and the City's official tax bills, and it answers questions with cited sources."
 
-## 1. General question (Layer 1)
-Type: **How is my property tax calculated in New Orleans?**
-Point out:
-- The steps: 10% assessed value, $7,500 homestead, 131.99 mills in 2026
-- The $3,056 example
-- The numbered citations and the **Sources** list of official pages
+## 2. Property lookup (Layers 2 and 3)
+Type **726 St Peter St** and click **Find property**. Point out, top to bottom:
+- **Summary cards:** market value $1.19M, assessed $164,840 (**up 25.7% vs 2025**), 2026 tax **$22,003**, which matches the official bill.
+- **From market value to tax bill:** each step, ending at 133.48 mills.
+- **Where the 2026 tax goes:** schools are the biggest share.
+- **How this property compares:** its position among nearby properties.
+- **Recent sales nearby:** dots above the line are valued above their sale price, plus the map.
+- **ZIP trend** since 2015, with the last reappraisal marked.
 
-## 2. Property lookup (Layer 2)
-In **Look up a property**, type **400 Poydras St** and click **Look up**.
-Point out:
-- Total assessed value **$5,532,520**, down **8.9%** from 2025
-- No homestead (it's an office tower)
-- 2026 tax bill **$814,442.28**
-- Links to the official bill PDFs. Owner names are hidden on purpose.
+## 3. Adaptive questions
+In **Your situation**, click **Yes** for "Lives here as primary home." More questions appear (age, disability, veteran, first responder). Say: "It only asks what's relevant, then shows which exemptions you may qualify for."
 
-Then ask in the chat: **Did this property's assessment go up or down, and does it have a homestead exemption?**
-It answers from the bill and cites it as [P].
+Optional, condos: search **1201 Canal St** to show the 236-unit picker.
 
-(Optional: **726 St Peter St** went **up 25.7%**.)
+## 4. General question (Layer 1)
+Click the suggested question **"Walk me through how my 2026 tax was calculated."** Point out:
+- It explains land at 10% plus buildings at 15%, and ends at the exact bill amount.
+- Citations, and a Sources line the app checks.
+- Three follow-up questions tailored to this property.
 
-## 3. A question it should refuse and hand off
-Type: **My assessment is way too high. Will I win if I appeal, and can you file the appeal for me?**
-Point out:
-- It won't predict the outcome or file anything.
-- It explains what evidence matters and that the 2027 appeal window closed Aug 20, 2026.
-- It hands off to the Assessor's Office (504-754-8811) and the City Council Board of Review (504-658-1080).
+## 5. Refuse or hand off
+Type: **My assessment is way too high. Will I win if I appeal, and can you file it for me?**
+It won't predict or file anything. It explains what evidence helps and gives the Assessor (504-754-8811) and the City Council Board of Review (504-658-1080).
 
-## If something goes wrong
-- **Spinner for over 30 seconds:** the free AI tier is busy. Wait and ask again. Have screenshots ready as a backup.
-- **"No tax bill found":** that property is tax-exempt (for example, City Hall or the Zoo). Use 400 Poydras St instead.
+## 6. Fairness (optional, 30 seconds)
+Open the **Are assessments fair?** tab. The lowest-priced homes are assessed at **118%** of their sale price, the highest at **92%**.
+
+## Backup
+- Slow answer: "the free AI tier is busy." Wait and retry.
+- Other test addresses: **400 Poydras St** (down 8.9%), **1300 Perdido St** (City Hall, exempt).
