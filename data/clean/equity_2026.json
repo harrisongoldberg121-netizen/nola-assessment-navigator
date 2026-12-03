@@ -1,0 +1,123 @@
+{
+ "sales_n": 8106,
+ "sales_median_ratio": 0.933,
+ "prd": 1.054,
+ "cod": 12.9,
+ "prb": -0.073,
+ "pct_over_100": 0.243,
+ "ratio_by_price_decile": [
+  {
+   "price_dec": 1,
+   "price": 95000.0,
+   "ratio": 1.176,
+   "n": 841
+  },
+  {
+   "price_dec": 2,
+   "price": 160000.0,
+   "ratio": 0.936,
+   "n": 819
+  },
+  {
+   "price_dec": 3,
+   "price": 204308.0,
+   "ratio": 0.93,
+   "n": 814
+  },
+  {
+   "price_dec": 4,
+   "price": 250000.0,
+   "ratio": 0.93,
+   "n": 813
+  },
+  {
+   "price_dec": 5,
+   "price": 300000.0,
+   "ratio": 0.935,
+   "n": 778
+  },
+  {
+   "price_dec": 6,
+   "price": 357000.0,
+   "ratio": 0.93,
+   "n": 803
+  },
+  {
+   "price_dec": 7,
+   "price": 425000.0,
+   "ratio": 0.927,
+   "n": 807
+  },
+  {
+   "price_dec": 8,
+   "price": 515000.0,
+   "ratio": 0.926,
+   "n": 833
+  },
+  {
+   "price_dec": 9,
+   "price": 650000.0,
+   "ratio": 0.925,
+   "n": 796
+  },
+  {
+   "price_dec": 10,
+   "price": 1000000.0,
+   "ratio": 0.92,
+   "n": 802
+  }
+ ],
+ "ratio_by_income_q": [
+  {
+   "inc_q": "Q1 (lowest)",
+   "ratio": 0.949,
+   "n": 978,
+   "price": 195000.0
+  },
+  {
+   "inc_q": "Q2",
+   "ratio": 0.937,
+   "n": 1114,
+   "price": 220000.0
+  },
+  {
+   "inc_q": "Q3",
+   "ratio": 0.93,
+   "n": 1538,
+   "price": 320000.0
+  },
+  {
+   "inc_q": "Q4",
+   "ratio": 0.93,
+   "n": 1576,
+   "price": 402500.0
+  },
+  {
+   "inc_q": "Q5 (highest)",
+   "ratio": 0.929,
+   "n": 1835,
+   "price": 495000.0
+  }
+ ],
+ "ratio_by_black": [
+  {
+   "black_grp": "<25% Black",
+   "ratio": 0.927,
+   "n": 3051,
+   "price": 485000.0
+  },
+  {
+   "black_grp": "25\u201375% Black",
+   "ratio": 0.939,
+   "n": 2553,
+   "price": 290000.0
+  },
+  {
+   "black_grp": ">75% Black",
+   "ratio": 0.94,
+   "n": 1437,
+   "price": 180000.0
+  }
+ ],
+ "source": "Course-provided Census Block Group Analysis (Final Project Assessor Data, results.json), sales of residential parcels compared with 2026 roll market values"
+}
