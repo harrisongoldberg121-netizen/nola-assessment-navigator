@@ -1,10 +1,11 @@
 # CLAUDE.md — NOLA Assessment Navigator
 
 > Instruction file for the coding agent (Claude Code / Cursor). Read this before every task.
-> Living document, updated all semester. Last updated: 2026-11-18 (Part 3: Layers 1 + 2 working).
+> Living document, updated all semester. Last updated: 2026-12-02 (final build: Layers 1–3, course roll, redesign).
 > Facts below were checked against official pages on 2026-11-04. Items still marked **[VERIFY]** could not be confirmed from an official source; see §9.
 
 ### Changelog
+- **2026-12-02:** Rebuilt after Part 3 feedback (21/30). Loaded the **course-provided 2026 assessment roll** (163,135 tax bills) and its block-group crosswalk and sales-ratio analysis. New: condo unit picker, homestead / freeze / veteran / first-responder status from the roll, neighborhood comparison (block group), nearby recorded sales and a sales-ratio chart, ZIP market trend (Zillow), "Your situation" adaptive questions with an exemption checklist, suggested and follow-up questions tailored to the property, verified citations (`answers.py` drops invalid citations and builds the Sources list), and a professional redesign (tabs, KPI cards, infographics). **Corrected the millage:** 2026 bills charge **133.48 mills** on the East Bank (levee 12.28 on bills vs 10.79 in the Treasury table); worked example is now **$3,089.63**. See §2.4, §3.1d, §6.
 - **2026-11-18:** Added **Layer 2, property lookup** (`property_lookup.py`): address → City geocoder → City tax bill service → official 2026 and 2025 tax bill PDFs → assessed values, homestead, tax due, and the year-over-year change. The chatbot answers questions about the looked-up property and cites the bill as [P]. Tightened the system prompt after the Part 2 tests (citation rule, worked-example total, date checks, "may qualify", freeze tax trap). Added `docs/summary.md` (1-page summary) and `docs/demo_script.md`.
 - **2026-11-08 (later):** Deployed the chatbot (https://nola-assessment-navigatorhg.streamlit.app), switched to `gemini-3.5-flash-lite` after `gemini-3.8-flash` timed out, and ran the 10 test questions (6 ✅, 4 ⚠️; see §7).
 - **2026-11-08:** Part 2 data work. Added the Zillow ZHVI file (EDA, 5 charts), a data dictionary (`docs/data_dictionary.md`), address matching (`address_matching/`, 10/10 test addresses found), outside data from the city's permits API (`data/outside/`), and 10 test questions (`docs/test_questions.md`). Rewrote §3 and §8, and added data questions to §9.
@@ -63,12 +64,12 @@ Example: a $100,000 home has an assessed value of $10,000. [2]
 
 ### 2.4 Millage
 - A **mill** is one-tenth of one percent (0.001), or $1 of tax per $1,000 of assessed value. [2]
-- **2026 levy:** the citywide total is **121.20 mills**. Add the levee district: **10.79** for East Bank (Orleans Levee District), or **10.81** for West Bank (Algiers Levee District). [5]
-  - East Bank total: 121.20 + 10.79 = **131.99 mills**
-  - West Bank total: 121.20 + 10.81 = **132.01 mills**
+- **2026 levy:** the Treasury's 2026 table lists a citywide total of **121.20 mills**, plus the levee district: **10.79** East Bank (Orleans Levee District) or **10.81** West Bank (Algiers). [5]
+- **What 2026 bills actually charge:** East Bank tax bills print the Orleans levee millage as **12.28**, not 10.79, so the East Bank total actually billed is **133.48 mills**. Verified: 726 St Peter St, assessed $164,840 × 133.48 mills = $22,002.86, exactly its 2026 bill. Use **133.48** for East Bank estimates and mention that the Treasury table shows 10.79 for the levee. [5]
+- **Where the 133.48 mills go:** schools 49.70 (School Board 45.31 + early childhood 4.39), police & fire 17.13, city debt 14.50, drainage (Sewerage & Water Board) 14.26, city operations 13.28, levee 12.28, parks & recreation 5.55, libraries 4.32, sheriff 2.46. [5]
 - Some neighborhoods add special district taxes, like the Downtown Development District, so a bill can be higher than these totals. [2]
 - **Homestead does not reduce three millages:** Police (4.67), Fire (4.62), and Fire (2.22), which total **11.51 mills** in 2026. [5]
-- **Formula:** `Tax = (Assessed value − homestead) × homestead-exempt millage + (Assessed value) × non-exempt millage`
+- **Formula:** `Tax = (Assessed value − exemptions) × (133.48 − 11.51) mills + Assessed value × 11.51 mills` (East Bank, 2026, before special districts such as the Downtown Development District 13.73 mills or neighborhood security-district flat fees). [5]
 
 ### 2.5 Homestead exemption
 - **Who qualifies:** every homeowner in Orleans Parish, for their **primary residence**, meaning the owner lives in it. [1]
@@ -129,7 +130,7 @@ Sources: [1], [2].
 2. Orleans Parish Assessor, **FAQ** (mass appraisal, assessment percentages, millage, appeals, homestead and freeze filing, deadlines rule, Treasury contact): https://www.nolaassessor.com/faq/
 3. Orleans Parish Assessor, **"2027 Assessment Rolls Open for Public Inspection July 15 to August 17"** (July 13, 2026): https://www.nolaassessor.com/2026/07/13/2027-assessment-rolls-open-for-public-inspection-july-15-to-august-17/
 4. New Orleans City Council, **Property Tax Assessments & Appeals** (Board of Review role, 2026 hearing calendar, evidence): https://council.nola.gov/resources/property-tax-assessments-and-appeals/
-5. City of New Orleans Treasury, **How Taxes Are Calculated** (2026 millage levy table, homestead amount): https://nola.gov/next/treasury/topics/how-taxes-are-calculated/
+5. City of New Orleans Treasury, **Millages: How Taxes Are Calculated** (2026 millage levy table, homestead amount): https://nola.gov/next/treasury/topics/millages-how-taxes-are-calculated/
 6. City of New Orleans, **2026 Property Tax Bills announcement** (Jan 25, 2026): https://nola.gov/next/mayors-office/news/articles/january-2026/2026-01-25-city-of-new-orleans-2026-property-tax/
 7. Louisiana Administrative Code **61:V.3103**, Appeals to the Louisiana Tax Commission: https://www.law.cornell.edu/regulations/louisiana/La-Admin-Code-tit-61-SS-V-3103
 8. **La. R.S. 47:1989** (Tax Commission decisions; appeal to district court): https://legis.la.gov/legis/Law.aspx?d=101446
@@ -155,8 +156,11 @@ Full field definitions are in **`docs/data_dictionary.md`**. Keep it updated whe
 | `orleans_zip_summary.csv` | One row per Orleans ZIP: Sep 2026 value, change since Jan 2023, Katrina change, peak | `data/clean/` | ✅ |
 | `zhvi_median_us_la_orleans.csv` | Monthly median ZIP value for US, Louisiana, Orleans | `data/clean/` | ✅ |
 | `nola_value_permits_2023_on.csv` | City building permits that change property value, 2023 on (outside data, via API) | `data/outside/` | ✅ see its README |
-| 2025 assessment roll | Assessor roll | `data/raw/` | **TODO: not received yet** |
-| 2026 assessment roll | Assessor roll | `data/raw/` | **TODO: not received yet** |
+| `Orleans_Parish_2026_LTC_Expanded_Real_Estate_Roll.csv` | **Course-provided 2026 assessment roll** (Louisiana Tax Commission expanded real estate roll), 163,135 tax bills, 115 columns, 110 MB, includes owner names | `Downloads/Final Project Assessor Data.zip` (not in repo) | ✅ loaded |
+| `parcel_blockgroup_crosswalk.csv`, `bg_merged.csv`, `results.json` | Course-provided Census Block Group Analysis: parcel → block group + lat/lon (140,850 parcels), block-group profile, sales-ratio study | same zip (not in repo) | ✅ loaded |
+| `roll_2026.parquet` | App copy of the roll: one row per tax bill, **owner names, mailing addresses and taxpayer IDs removed**, plus block group and lat/lon. Built by `data/build_roll.py` | `data/clean/` (8 MB) | ✅ |
+| `blockgroups.parquet`, `equity_2026.json` | Block-group profile and the sales-ratio results used in the app | `data/clean/` | ✅ |
+| 2025 assessment roll | Not provided; the 2025 tax bill PDF supplies last year's assessed value instead | — | n/a |
 
 ### 3.1a What the Zillow EDA found (for Layer 3, market context)
 EDA page: https://claude.ai/artifact/RvuZQtX8DwRw1f2tDU6gr9 (5 charts).
@@ -185,7 +189,16 @@ Code: `property_lookup.py`. No API keys, all public City of New Orleans services
 - **Owner names** are on the bills and in the map service, but the tool never returns them (rule 3.4).
 - **Not yet tested:** a home that has homestead or a freeze. Test with an address the owner provides.
 
-### 3.2 What we know so far about the roll files
+### 3.1d The course roll (2026) — what we learned
+- **Key:** `Tax Bill #` (9 characters, e.g. `103102713`, `38W202110`) is the same number as the City's tax bill service, the tax bill PDFs, and the permits `pin`. One row per bill; 820 rows list several addresses.
+- **Tax year 2026** values. Checked: 400 Poydras St and 726 St Peter St assessed values match their 2026 tax bills exactly.
+- **Useful fields:** market value (land, improvements, total), assessed value, `Homestead Exemption` (Yes/No, 64,873 Yes), homestead / veteran / first-responder / other exemption amounts, taxable value, `Freeze Code(s)` (non-zero for 18,577 bills), occupancy (residential 120,747; vacant land 31,788; commercial 6,999; exempt 3,601), `Assessment Status` (AC active / EX exempt), ward, subdivision, year built, last transfer date and price.
+- **Not usable in this file:** living square feet (placeholder values 1–18), bedroom count (all 0), condition and quality ("NOT AVAILABLE"), verified-sale flag (all N), tax district (blank).
+- **Condos:** each unit is its own tax bill; the unit is the text after the street type (`1201 CANAL ST 314`). 10,520 bills have a unit; 210 locations have 10+ bills.
+- **Freeze code meaning** (1/2/3/4) is not documented in the file. The app only says a freeze is on file. **[VERIFY]**
+- **Sales ratio (course analysis):** 8,106 residential sales; median assessor value = 93.3% of sale price; COD 12.9; PRD 1.054; lowest-priced tenth of sales assessed at 117.6% of price vs 92.0% for the highest tenth.
+
+### 3.2 What we expected about the roll files (Part 1 notes)
 - Source: Orleans Parish Assessor's Office **[TODO: exact download URL and date pulled]**
 - Format / size: **[TODO: CSV/XLSX? number of rows?]**
 - Expected fields (confirm once files are opened):
@@ -214,7 +227,8 @@ Code: `property_lookup.py`. No API keys, all public City of New Orleans services
 - Always say which roll year a number comes from.
 - Don't download names of owners, applicants, or contractors from outside data unless a feature needs them.
 - Test address matching with public buildings, not private homes.
-- No Python on the development Mac yet. Data work so far used `sqlite3`, `awk`, `curl` and `jq`, which are built into macOS. The chatbot's Python runs on Streamlit Cloud.
+- Never put the full roll (it has owner names) in the repo. Rebuild the app copy with `python data/build_roll.py "<path to Final Project Assessor Data>"`.
+- Python 3.9 + a virtual environment is used locally for data work and for testing the app with Streamlit's test runner.
 
 ---
 
@@ -249,18 +263,20 @@ When building the chatbot, include these rules in its system prompt:
 
 ### 5.2 From assessed value to tax bill (worked example)
 - Market value → assessed value (10%) → minus homestead → × millage. Homestead doesn't reduce the police and fire millages.
-- **Worked example:** a $300,000 East Bank home with homestead, 2026 levy. [2][5]
+- **Worked example:** a $300,000 East Bank home with homestead, at the 133.48 mills 2026 bills actually charge. [2][5]
 
 | Step | Calculation | Result |
 |---|---|---|
 | Fair market value | — | $300,000 |
 | Assessed value (10%) | $300,000 × 0.10 | $30,000 |
 | Taxable value after homestead | $30,000 − $7,500 | $22,500 |
-| Homestead-exempt millages (131.99 − 11.51 = 120.48 mills) | $22,500 × 0.12048 | $2,710.80 |
+| Homestead-exempt millages (133.48 − 11.51 = 121.97 mills) | $22,500 × 0.12197 | $2,744.33 |
 | Police and fire millages (11.51 mills, no homestead) | $30,000 × 0.01151 | $345.30 |
-| **Estimated 2026 tax** | $2,710.80 + $345.30 | **$3,056.10** |
-| Same home without homestead | $30,000 × 0.13199 | $3,959.70 |
-| **Homestead savings** | $3,959.70 − $3,056.10 | **$903.60** |
+| **Estimated 2026 tax** | $2,744.33 + $345.30 | **$3,089.63** |
+| Same home without homestead | $30,000 × 0.13348 | $4,004.40 |
+| **Homestead savings** | $4,004.40 − $3,089.63 | **$914.77** |
+
+  (Using the Treasury table's 131.99 mills instead gives $3,056.10; the difference is the levee millage, §2.4.)
 
   Special district taxes, like a security district, would be added on top. The Assessor's online Tax Estimator gives an estimate for a specific address. [2]
 - **Likely questions:**
@@ -294,12 +310,15 @@ When building the chatbot, include these rules in its system prompt:
 
 ---
 
-## 6. Chatbot (Layers 1 and 2)
+## 6. The app (Layers 1, 2 and 3)
 
 - **Live link:** https://nola-assessment-navigatorhg.streamlit.app (deployed 2026-11-08; code: https://github.com/harrisongoldberg121-netizen/nola-assessment-navigator)
 - **Built with:** Python + Streamlit, hosted free on Streamlit Community Cloud. AI model: Google Gemini (`gemini-3.5-flash-lite`, free tier; `gemini-3.8-flash` timed out on the free tier, 2026-11-08) via the `google-genai` SDK.
-- **Files:** `app.py` (the chatbot), `property_lookup.py` (Layer 2 lookup), `requirements.txt` (packages: streamlit, google-genai, pypdf, requests), `DEPLOY.md` (how to put it online).
-- **Property lookup:** the "Look up a property" box at the top of the page. After a lookup, the chat can answer "Did my assessment go up?" or "Do I have homestead?" from the bill, cited as [P].
+- **Files:** `app.py` (page and chatbot), `nav_data.py` (roll, comparisons, tax math, millage), `property_lookup.py` (address → bills → roll, unit handling, tax bill PDFs), `charts.py` (Plotly infographics), `answers.py` (citation checking and follow-ups), `.streamlit/config.toml` (theme), `requirements.txt` (streamlit 1.50.0 pinned), `DEPLOY.md`.
+- **Tabs:** *My property* (search, unit picker, KPI cards, value-to-tax steps, where-the-tax-goes donut, neighborhood histogram, nearby sales chart + map + table, ZIP trend, "Your situation" questions and exemption checklist) · *How your tax works* (steps, $300K waterfall, millage by purpose, appeal timeline) · *Are assessments fair?* (sales-ratio results) · *Sources & about*. The chat sits below the tabs.
+- **Adaptive questions:** "Your situation" shows follow-up questions only when they apply (e.g. income only after 65+); suggested questions depend on the property (no homestead, freeze, big change, sale price below value, high percentile, condo); every answer ends with 3 model-written follow-ups the user can click.
+- **Citations:** the model may only use [1]–[13], [P] (property record) and [N] (neighborhood data). `answers.py` removes anything else, removes any source list the model writes, and builds the Sources line itself.
+- **Property lookup:** address (with optional unit) → City geocoder + tax bill service + roll address match → roll record; official 2026 and 2025 bill PDFs add the bill total, last year's assessment and the tax breakdown. Exempt properties show their values from the roll.
 - **Knowledge base:** `app.py` reads §2, §4 and §5 of *this file* at startup and puts them in the model's system prompt. **Editing this file changes what the chatbot knows.** Keep the section headings (`## 2.`, `## 4.`, `## 5.`) as they are, or update `extract_section` in `app.py`.
 - **Shows sources in answers:** yes. The system prompt requires numbered citations and a "Sources:" list (rule 4.1).
 - **Secrets:** the Gemini API key lives only in Streamlit Cloud → Settings → Secrets as `GEMINI_API_KEY`. Never commit it.
@@ -356,7 +375,7 @@ Screenshots: `docs/screenshots/` **[TODO: add screenshots of each answer]**
 - ~~Board of Review is the City Council~~: confirmed. [4]
 - ~~Homestead documents and process~~: confirmed. [1][2]
 - ~~Which millages homestead doesn't reduce~~: Police and fire, 11.51 mills in 2026. [5]
-- ~~Millage rate and West Bank rate~~: 131.99 (East Bank) and 132.01 (West Bank) for 2026. [5]
+- ~~Millage rate and West Bank rate~~: Treasury table 131.99 (East Bank) and 132.01 (West Bank) for 2026; East Bank bills actually charge 133.48 (see §2.4). [5]
 - ~~Freeze income limit~~: $102,700. [1][11]
 - ~~Disabled veteran amounts~~: confirmed. [1]
 - ~~2026 tax bill due date~~: Feb 28, 2026. [6]
@@ -366,6 +385,8 @@ Screenshots: `docs/screenshots/` **[TODO: add screenshots of each answer]**
 
 **Still open:**
 1. Has the Attorney General issued the opinion on freezes when values drop? [11]
+1a. What do roll `Freeze Code(s)` values 1, 2, 3 and 4 mean (age, disability, veteran…)? Ask the Assessor or LTC.
+1b. Why do 2026 bills print the Orleans levee millage as 12.28 while the Treasury table lists 10.79?
 2. Exact open-roll dates for summer 2027 (the TY2028 reappraisal). Expect an announcement around July 2027.
 3. The 2027 tax bill due date (announced each January).
 4. Whether any fee applies to a BOR or LTC appeal. None is listed.
