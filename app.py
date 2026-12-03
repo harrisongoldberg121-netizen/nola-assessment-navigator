@@ -675,6 +675,19 @@ if question:
             msgs.append({"role": "assistant", "content": "The AI service didn't respond. Please try again in a minute."})
     st.rerun()
 
+with st.expander("Need a person? Who to contact and how fast you'll hear back"):
+    st.markdown("""
+| Your situation | Who helps | How to reach them | When you'll hear back |
+|---|---|---|---|
+| Your value, homestead, freezes, exemptions, or an appeal at open rolls | Orleans Parish Assessor's Office (appraisal and customer service staff) | (504) 754-8811 · City Hall, 1300 Perdido St · Algiers: 225 Morgan St · book at nolaassessor.com | Same call during business hours; appointments booked at least 24 hours ahead |
+| A Board of Review hearing or decision | New Orleans City Council (Board of Review staff) | (504) 658-1080 · councilcentralstaff@nola.gov | Email or phone during business hours |
+| Your tax bill, payments, or a tax sale letter | Bureau of the Treasury | (504) 658-1701 · Room 1W40, City Hall (staffed Monday–Friday) | Same call; **call right away about a tax sale** |
+| Low-income homeowner facing a tax sale or foreclosure | Southeast Louisiana Legal Services (free legal aid) | Apply at slls.org/en/get-help | After their eligibility review |
+| Anything else from the City | NOLA 311 | Call 311 or (504) 539-3266 | Same call |
+
+*This is a student prototype. The Navigator does not file anything or contact these offices for you.*
+""")
+
 if msgs:
     st.button("Clear conversation", on_click=lambda: st.session_state.update(messages=[]))
 

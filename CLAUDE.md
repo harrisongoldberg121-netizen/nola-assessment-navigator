@@ -1,10 +1,11 @@
 # CLAUDE.md — NOLA Assessment Navigator
 
 > Instruction file for the coding agent (Claude Code / Cursor). Read this before every task.
-> Living document, updated all semester. Last updated: 2026-12-02 (final build: Layers 1–3, course roll, redesign).
+> Living document, updated all semester. Last updated: 2026-12-03 (final submission).
 > Facts below were checked against official pages on 2026-11-04. Items still marked **[VERIFY]** could not be confirmed from an official source; see §9.
 
 ### Changelog
+- **2026-12-03 (final):** Ran a **25-question test set** on the live site (`docs/test_set_25.md`): 19 ✅ / 5 ⚠️ / 1 ❌ at first, **25 ✅ after fixes**. Fixes: deadline answers lead with the conclusion; new-owner homestead timing marked unknown; values don't depend on ownership length; bill special-district lines added to the property record; condo fact and "don't guess" rule; owner-name privacy rule; tax-sale urgency + Southeast Louisiana Legal Services [14]. Added the in-app **"Need a person?"** panel and `docs/human_backup_plan.md`; reflection draft in `docs/reflection.md`.
 - **2026-12-02:** Rebuilt after Part 3 feedback (21/30). Loaded the **course-provided 2026 assessment roll** (163,135 tax bills) and its block-group crosswalk and sales-ratio analysis. New: condo unit picker, homestead / freeze / veteran / first-responder status from the roll, neighborhood comparison (block group), nearby recorded sales and a sales-ratio chart, ZIP market trend (Zillow), "Your situation" adaptive questions with an exemption checklist, suggested and follow-up questions tailored to the property, verified citations (`answers.py` drops invalid citations and builds the Sources list), and a professional redesign (tabs, KPI cards, infographics). **Corrected the millage:** 2026 bills charge **133.48 mills** on the East Bank (levee 12.28 on bills vs 10.79 in the Treasury table); worked example is now **$3,089.63**. See §2.4, §3.1d, §6.
 - **2026-11-18:** Added **Layer 2, property lookup** (`property_lookup.py`): address → City geocoder → City tax bill service → official 2026 and 2025 tax bill PDFs → assessed values, homestead, tax due, and the year-over-year change. The chatbot answers questions about the looked-up property and cites the bill as [P]. Tightened the system prompt after the Part 2 tests (citation rule, worked-example total, date checks, "may qualify", freeze tax trap). Added `docs/summary.md` (1-page summary) and `docs/demo_script.md`.
 - **2026-11-08 (later):** Deployed the chatbot (https://nola-assessment-navigatorhg.streamlit.app), switched to `gemini-3.5-flash-lite` after `gemini-3.8-flash` timed out, and ran the 10 test questions (6 ✅, 4 ⚠️; see §7).
@@ -337,6 +338,8 @@ When building the chatbot, include these rules in its system prompt:
 
 ## 7. Sample questions and answers
 
+**Final test set (2026-12-03): `docs/test_set_25.md`** — 25 real-world owner questions with expected answers, first-run grades, fixes, and retest grades. First run 19 ✅ / 5 ⚠️ / 1 ❌; after fixes 25 ✅. Remaining minor issue: the bot can still cite a valid-but-wrong source number (e.g. a statute for the millage rate). The Part 2 table below is kept for history.
+
 Tested on the live chatbot (https://nola-assessment-navigatorhg.streamlit.app, `gemini-3.5-flash-lite`) on 2026-11-08. Full answers, expected answers, and grades are in **`docs/test_questions.md`** (10 questions: facts Q1–7, rules Q8–10).
 
 | # | Question | How it did | Sources shown? | Grade |
@@ -368,7 +371,7 @@ Screenshots: `docs/screenshots/` **[TODO: add screenshots of each answer]**
   - `data/clean/`: derived data
   - `data/outside/`: outside data + fetch script + README
   - `address_matching/`: matching script, test addresses, results, README
-  - `docs/`: data dictionary, test questions, screenshots
+  - `docs/`: data dictionary, test questions (Part 2: `test_questions.md`; final: `test_set_25.md`), `summary.md`, `demo_script.md`, `human_backup_plan.md`, `reflection.md` (+ .docx versions)
 - Keep facts in this file; don't hard-code facts in the chatbot that aren't in §2/§5.
 - When you add a new fact, add its source to §2.10 at the same time, and link the specific page, not a homepage.
 - Ask before deleting or overwriting data files.
