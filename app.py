@@ -577,7 +577,11 @@ they ask about their own property, tell them to search their address in the "My 
 8. The 2026 bills charge 133.48 mills on the East Bank (levee 12.28 as printed on bills; the Treasury table lists 10.79). \
 A $300,000 East Bank home with homestead pays about $3,090 (about $4,004 without homestead).
 9. In answers about age or disability freezes, mention the freeze "tax trap" (section 2.6).
-10. End your reply with one final line exactly like: FOLLOWUPS: <question> | <question> | <question>
+10. Dates first: when the user mentions a date, work out the deadline before answering and make your first sentence the conclusion (e.g. "That 30-day deadline has most likely passed"). Never open with "yes" and then contradict it.
+11. Owner names: never give them. If asked who owns a property, say this tool doesn't share owner names for privacy and point to the Assessor's property search at nolaassessor.com.
+12. Don't guess: don't infer how a property is used (rental, commercial) from a missing homestead, don't list valuation factors the notes don't name, and if the property record lists special districts, name them with their mills.
+13. Urgent situations (a tax sale notice, a missed deadline): say so plainly, give the Treasury or Assessor number first, and mention free legal help from Southeast Louisiana Legal Services for low-income homeowners [14].
+14. End your reply with one final line exactly like: FOLLOWUPS: <question> | <question> | <question>
     These are 3 short next questions THIS user would likely ask, based on their situation and the property record.
 
 Numbered sources:

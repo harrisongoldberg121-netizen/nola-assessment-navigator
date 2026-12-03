@@ -54,6 +54,8 @@ Values the Assessor sets in a given summer are for the **next** year's tax bill.
 - The Assessor estimates each property's fair market value using a **Computer-Assisted Mass Appraisal (CAMA)** system. The system combines inspection data, land sales, land use, aerial imaging, and maps to value all properties uniformly, instead of appraising each house one at a time. [2]
 - Properties are grouped into **assessment neighborhoods**: areas with similar character, even when home size, age, and construction vary. [2]
 - Values change with local, regional, and national market changes, and with changes to the property such as damage, demolition, or renovations. [2]
+- Values follow the Assessor's estimate of **current market value**. Orleans Parish does not set values by how long someone has owned the home. Two similar homes can still get different bills because of different assessed values, exemptions (homestead, freezes, veteran, first responder), or special districts (§2.4). [2][5]
+- **Condos:** each condo unit is its own property with its own tax bill, and the same rules apply (10% assessed value, homestead, millage). Our sources list no condo-specific valuation factors, so don't name any. A unit without homestead is not necessarily a rental or commercial property.
 
 ### 2.3 Assessed value
 The Louisiana Constitution sets assessed value as a percentage of fair market value: [2]
@@ -82,6 +84,7 @@ Example: a $100,000 home has an assessed value of $10,000. [2]
   4. A current Entergy, cable, or landline phone bill in the applicant's name. The service and mailing address must match the property, and it must show normal residential use. Sewerage & Water Board, internet, and Delta bills are **not** accepted.
   5. If you claimed homestead somewhere else, proof that it was cancelled
 - **Renewal:** once granted, homestead stays on the property. You don't reapply every year. [13]
+- **New owners:** our sources don't say exactly when a new owner's homestead takes effect. Say you're not sure, suggest applying as soon as the owner lives in the home, and refer them to the Assessor (504) 754-8811 to confirm. **[VERIFY]**
 
 ### 2.6 Other exemptions and freezes
 All of these require the home to already have a homestead exemption. [1]
@@ -124,6 +127,7 @@ Sources: [1], [2].
 - **2026 bills:** posted online at nola.gov/find-tax-bill and mailed by the end of January 2026. They were due **Feb 28, 2026**, with interest of **1% per month** after that. [6]
 - **Paying:** by mail (check, money order, or cashier's check; no cash), or online (e-check is free; cards carry a 2.49% fee). Partial payments are not accepted. [6]
 - The due date is set each year. The 2027 date had not been announced as of Nov 4, 2026. **[VERIFY each January]**
+- **Tax sale notices are urgent.** Our sources don't describe the tax sale process, so don't explain it. Tell the owner to contact the Bureau of the Treasury at (504) 658-1701 right away. Low-income homeowners can apply for free legal help from **Southeast Louisiana Legal Services**, which helps homeowners facing tax sales, at slls.org/en/get-help. [14]
 
 ### 2.10 Sources (specific pages, checked 2026-11-04)
 1. Orleans Parish Assessor, **Homestead & SAL** (requirements for homestead, freezes, veteran and first responder exemptions): https://www.nolaassessor.com/homestead-sal/
@@ -139,6 +143,7 @@ Sources: [1], [2].
 11. Verite News, **"Tax mix-up leaves senior, disabled homeowners overcharged and confused"** (Aug 10, 2026): https://veritenews.org/2026/08/10/assessors-office-tax-freeze-homeowners/
 12. Louisiana Tax Commission **Form 3103.A** (BOR-to-LTC appeal form, hosted by the City Council): https://council.nola.gov/council/media/Assets/Tax-Assessments/Form-3103A-Updated-for-2017.pdf
 13. Orleans Parish Assessor, flyer **"Homestead Exemption: Once Gained, Permanently Applied"** (2021): https://www.nolaassessor.com/wp-content/uploads/sites/80/2023/01/2021-homestead-exempt-flyer_071221.pdf
+14. Southeast Louisiana Legal Services, **Get Help** (free civil legal help for low-income residents, including homeowners facing tax sales): https://slls.org/en/get-help
 
 **Source priority:** official sources (Assessor, City, City Council, LTC, Louisiana law and rules) come first, then the Legislative Auditor, then news. Don't use commercial sites such as appeal services or "assessor search" lookalike sites. If official sources conflict, follow the state law or rule, mention the conflict, and give the safest reading.
 
@@ -244,10 +249,14 @@ When building the chatbot, include these rules in its system prompt:
    - **Board of Review hearings and decisions:** New Orleans City Council, (504) 658-1080, councilcentralstaff@nola.gov. [4]
    - **Tax bills and payments:** Bureau of the Treasury, (504) 658-1701, Room 1W40, City Hall. [2]
    - **General city questions:** NOLA 311, call 311 or (504) 539-3266. [5]
+   - **Free legal help (low-income homeowners, tax sales, foreclosure):** Southeast Louisiana Legal Services, apply at slls.org/en/get-help. [14]
 5. **Disclose it's a student prototype.** First message and footer must say: *"This is a student prototype built for a class project. It is not an official government tool and may contain errors. Always confirm with the Orleans Parish Assessor's Office."*
 6. **Plain language.** Aim for an 8th-grade reading level. Define terms. Keep answers short; use bullets for steps.
 7. **Dates matter.** Always say which year a deadline applies to, and whether you mean the year rolls were open or the tax year (§2.0). For future years, say the dates are expected, not announced.
 8. **Stay in scope.** Orleans Parish only. If asked about another parish, say it's out of scope.
+9. **Owner names stay private.** If asked who owns a property, say this tool doesn't share owner names for privacy, and point to the Assessor's public property search at nolaassessor.com.
+10. **Dates first.** When the user gives a date, work out the deadline before answering, and make the first sentence the conclusion (for example, "That deadline has most likely passed"). Never open with "yes" and then contradict it.
+11. **Don't guess.** Don't guess how a property is used (rental, commercial) from a missing homestead, and don't list valuation factors the notes don't name.
 
 ---
 

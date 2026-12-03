@@ -179,6 +179,15 @@ def summarize_for_model(row: pd.Series, comps: dict, sales: pd.DataFrame, bill: 
         lines.append("Official tax bills [P]: " + "; ".join(
             f"{b['year']}: assessed ${b['total_assessment']:,.0f}, total due ${b['total_due']:,.2f}" if b.get("total_due") else
             f"{b['year']}: assessed ${b['total_assessment']:,.0f}" for b in y))
+        bd = y[0].get("breakdown") or []
+        if bd:
+            total_mills = sum(m for _, m, _ in bd)
+            standard = ("SCHOOL", "EARLY CHILDHOOD", "LAW ENFORCEMENT", "POLICE", "FIRE", "LIQUIDATION", "SEWERAGE",
+                        "DRAINAGE", "GENERAL MUNICIPAL", "ALIMONY", "LEVEE", "LIBRARY", "AUDUBON", "PARK", "RECREATION")
+            special = [(n, m, a) for n, m, a in bd if not any(k in n.upper() for k in standard)]
+            lines.append(f"The {y[0]['year']} bill charges {total_mills:.2f} mills in total [P]."
+                         + (" Special districts on this bill: " + "; ".join(f"{n.title()} {m:.2f} mills = ${a:,.2f}" for n, m, a in special) + " [P]."
+                            if special else " No special-district millage on this bill [P]."))
         if len(y) == 2 and y[1]["total_assessment"]:
             lines.append(f"Assessed value change {y[1]['year']}→{y[0]['year']}: {100 * (y[0]['total_assessment'] / y[1]['total_assessment'] - 1):+.1f}% [P].")
     else:
