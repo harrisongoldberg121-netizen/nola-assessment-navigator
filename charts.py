@@ -25,9 +25,26 @@ def _money(v: float) -> str:
     return f"${v / 1e6:.1f}M" if v >= 1e6 else f"${v / 1e3:.0f}K" if v >= 1e4 else f"${v:,.0f}"
 
 
+def purpose(name: str) -> str:
+    """Group a tax bill line (e.g. 'SEWERAGE & WATER BOARD, DRAINAGE - 2') into a plain purpose."""
+    n = name.upper()
+    rules = [("SCHOOL", "Schools"), ("EARLY CHILDHOOD", "Schools"), ("LAW ENFORCEMENT", "Sheriff"),
+             ("SHERIFF", "Sheriff"), ("POLICE", "Police & fire"), ("FIRE", "Police & fire"),
+             ("LIQUIDATION", "City debt"), ("SEWERAGE", "Drainage (S&WB)"), ("DRAINAGE", "Drainage (S&WB)"),
+             ("GENERAL MUNICIPAL", "City operations"), ("ALIMONY", "City operations"), ("LEVEE", "Levee / flood protection"),
+             ("LIBRARY", "Libraries"), ("AUDUBON", "Parks & recreation"), ("PARK", "Parks & recreation"),
+             ("RECREATION", "Parks & recreation"), ("DOWNTOWN DEV", "Downtown Development District")]
+    for key, label in rules:
+        if key in n:
+            return label
+    return name.title() if not name.isupper() else "Other special districts"
+
+
 def tax_donut(breakdown: list[tuple[str, float, float]], total: float, title: str) -> go.Figure:
-    """Where the tax goes. breakdown = [(name, mills, dollars)]."""
-    df = pd.DataFrame(breakdown, columns=["name", "mills", "amount"]).groupby("name", as_index=False).sum()
+    """Where the tax goes. breakdown = [(name, mills, dollars)], grouped by purpose."""
+    df = pd.DataFrame(breakdown, columns=["name", "mills", "amount"])
+    df["name"] = df["name"].map(purpose)
+    df = df.groupby("name", as_index=False).sum()
     df = df.sort_values("amount", ascending=False)
     fig = go.Figure(go.Pie(labels=df["name"], values=df["amount"], hole=0.62, sort=False, direction="clockwise",
                            marker=dict(colors=PALETTE[: len(df)], line=dict(color="white", width=2)),
@@ -44,8 +61,8 @@ def comps_histogram(values: np.ndarray, this_value: float, median: float) -> go.
     v = values[values <= cap]
     fig = go.Figure(go.Histogram(x=v, nbinsx=30, marker=dict(color=MIST, line=dict(color="white", width=1)),
                                  hovertemplate="%{x}<br>%{y} properties<extra></extra>"))
-    for x, label, color, pos in [(median, "Neighborhood median", SLATE, "top left"),
-                                 (min(this_value, cap), "This property", TEAL, "top right")]:
+    for x, label, color, pos in [(median, "Neighborhood median", SLATE, "bottom left" if this_value >= median else "bottom right"),
+                                 (min(this_value, cap), "This property", TEAL, "top right" if this_value >= median else "top left")]:
         fig.add_vline(x=x, line=dict(color=color, width=3 if color == TEAL else 2, dash="solid" if color == TEAL else "dot"),
                       annotation=dict(text=f"<b>{label}</b><br>{_money(x)}", font=dict(color=color, size=12)),
                       annotation_position=pos)

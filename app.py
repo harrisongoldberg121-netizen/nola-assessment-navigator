@@ -161,6 +161,11 @@ SOURCES = source_list()
 
 
 # ---------------------------------------------------------------- helpers
+def safe_md(s: str) -> str:
+    """Stop Streamlit from reading $ amounts as math formulas."""
+    return re.sub(r"(?<!\\)\$", r"\\$", s or "")
+
+
 def money(v, cents=False):
     if v is None or pd.isna(v):
         return "—"
@@ -611,7 +616,7 @@ if not msgs:
 
 for i, mmsg in enumerate(msgs):
     with st.chat_message(mmsg["role"], avatar="🧑" if mmsg["role"] == "user" else "🏛️"):
-        st.markdown(mmsg["content"])
+        st.markdown(safe_md(mmsg["content"]))
         if mmsg["role"] == "assistant":
             render_sources(mmsg.get("sources"))
             if i == len(msgs) - 1 and mmsg.get("followups"):
@@ -629,7 +634,7 @@ if question:
     question = question[:1500]
     msgs.append({"role": "user", "content": question})
     with st.chat_message("user", avatar="🧑"):
-        st.markdown(question)
+        st.markdown(safe_md(question))
     history = [m for m in msgs[-HISTORY_MESSAGES:]]
     if history[0]["role"] != "user":
         history = history[1:]
@@ -645,12 +650,12 @@ if question:
             for chunk in stream:
                 if chunk.text:
                     raw += chunk.text
-                    box.markdown(re.split(r"FOLLOWUPS", raw, flags=re.I)[0] + "▌")
+                    box.markdown(safe_md(re.split(r"FOLLOWUPS", raw, flags=re.I)[0]) + "▌")
             answer, srcs, followups = _clean(raw, SOURCES, ctx_now is not None,
                                              ctx_now['bills']['years'][0]['pdf_url'] if ctx_now and ctx_now['bills'] else '')
             if not answer.strip():
                 answer = f"Sorry, I couldn't answer that. Please contact the Assessor's Office at {ASSESSOR_PHONE}."
-            box.markdown(answer)
+            box.markdown(safe_md(answer))
             render_sources(srcs)
             msgs.append({"role": "assistant", "content": answer, "sources": srcs, "followups": followups})
         except errors.APIError as e:

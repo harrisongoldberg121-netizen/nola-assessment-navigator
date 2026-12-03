@@ -164,7 +164,9 @@ def summarize_for_model(row: pd.Series, comps: dict, sales: pd.DataFrame, bill: 
         f"Property: {row['address']} (tax bill {row['bill']}); type {row['occupancy'].title()}; "
         f"ward {row['ward']}, subdivision {row['subdivision']}; year built {int(row['year_built']) if pd.notna(row['year_built']) else 'unknown'}.",
         f"2026 assessment roll [P]: market value ${row['total_mv']:,.0f} (land ${row['land_mv']:,.0f}, buildings ${row['impr_mv']:,.0f}); "
-        f"assessed value ${row['total_av']:,.0f}; homestead exemption {'YES' if row['homestead'] else 'NO'} (${row['homestead_amt']:,.0f} assessed); "
+        f"assessed value ${row['total_av']:,.0f} = land ${row['land_av']:,.0f} (land is assessed at 10%) + buildings "
+        f"${row['impr_av']:,.0f} ({'15% for commercial buildings' if row['occupancy'] == 'COMMERCIAL' else '10% for residential'}); "
+        f"homestead exemption {'YES' if row['homestead'] else 'NO'} (${row['homestead_amt']:,.0f} assessed); "
         f"other exemptions: veteran ${row['veteran_amt']:,.0f}, first responder ${row['first_responder_amt']:,.0f}, other ${row['other_exempt_amt']:,.0f}; "
         f"taxable assessed value ${row['taxable_av']:,.0f}; special assessment level (freeze) on file: {'YES' if row['freeze'] else 'NO'}; "
         f"status {'EXEMPT property' if row['status'] == 'EX' else 'taxable'}.",
